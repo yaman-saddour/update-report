@@ -1,0 +1,15 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+
+  UpdateReport\UpdateReport\:
+    resource: '../Classes/*'
+
+  UpdateReport\UpdateReport\Command\SendReportCommand:
+    tags:
+      - name: console.command
+        command: 'updatereport:send'
+        description: 'Send the installed versions to the configured address'
+        schedulable: true

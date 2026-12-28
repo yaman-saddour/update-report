@@ -1,0 +1,5 @@
+# cat=basic; type=string; label=Address of the overview: Full address including https, without a path. The environment variable UPDATE_REPORT_URL takes precedence.
+url =
+
+# cat=basic; type=string; label=Key of this system: Shown once when the system is added to the overview. The environment variable UPDATE_REPORT_TOKEN takes precedence.
+token =

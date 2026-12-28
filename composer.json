@@ -1,0 +1,23 @@
+{
+    "name": "update-report/update-report",
+    "type": "typo3-cms-extension",
+    "description": "Update Report - Reports installed TYPO3, PHP and extension versions to an update overview of your choice",
+    "keywords": ["typo3", "extension", "updates", "security", "monitoring"],
+    "version": "1.0.0",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "php": ">=7.4",
+        "typo3/cms-core": "^11.5 || ^12.4 || ^13.4 || ^14.0"
+    },
+    "autoload": {
+        "psr-4": { "UpdateReport\\UpdateReport\\": "Classes/" }
+    },
+    "extra": {
+        "typo3/cms": {
+            "extension-key": "update_report",
+            "Package": {
+                "providesPackages": {}
+            }
+        }
+    }
+}
