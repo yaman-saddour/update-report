@@ -2,23 +2,28 @@
 
 *[English version](README.md)*
 
-Update Report meldet die Versionsnummern einer TYPO3-Website an eine zentrale Übersicht: von TYPO3 selbst, von PHP und von allen aktiven Extensions.
-Installierst du die Extension auf jeder Website, die du betreust, kann dir die Übersicht zeigen, wo Updates fehlen. Du musst dich dafür nicht in jede einzeln einloggen.
+Update Report zeigt dir an einer Stelle, welche deiner TYPO3-Websites Updates brauchen.
+Die Extension meldet die Versionsnummern einer Website an die [Update-Übersicht](https://monitoring.yaman-saddour.com) im Internet: von TYPO3 selbst, von PHP und von allen aktiven Extensions.
+Dort siehst du alle deine Websites nebeneinander und musst dich nicht in jede einzeln einloggen.
 
 **Für wen sie ist:** für Agenturen und Freelancer, die mehrere TYPO3-Websites betreuen.
 
-**Für wen sie nicht ist:** für alle, die nur eine Website haben und keine Übersicht, die die Meldungen empfängt.
-Die Extension selbst zeigt im Backend nichts an, prüft nicht, ob es Updates gibt, und installiert auch keine.
+**Für wen sie nicht ist:** für alle, die Updates automatisch installieren oder im TYPO3-Backend anzeigen lassen wollen.
+Beides macht die Extension nicht, sie sendet nur die Versionsnummern. Für eine einzelne Website lohnt sich der Aufwand selten.
+
+**Wo du dich registrierst:** [monitoring.yaman-saddour.com/registrieren](https://monitoring.yaman-saddour.com/registrieren).
+Dort meldest du dich als Agentur an, legst deine Websites an und bekommst für jede einen Schlüssel. Die Oberfläche ist auf Deutsch.
 
 ## So funktioniert es
 
-1. Du installierst die Extension auf jeder TYPO3-Website und trägst zwei Dinge ein: die Adresse der Übersicht und einen Schlüssel für diese Website.
-2. Eine tägliche Aufgabe auf der Website schickt die Versionsnummern an diese Adresse.
-3. Die Übersicht nimmt sie entgegen und kann sie mit den aktuellen Versionen vergleichen.
+1. **Registriere** deine Agentur auf [monitoring.yaman-saddour.com/registrieren](https://monitoring.yaman-saddour.com/registrieren) und bestätige deine E-Mail-Adresse.
+   Zum Anmelden brauchst du außerdem eine Authenticator-App auf dem Handy.
+2. **Leg dort eine Website an** („System hinzufügen“). Du bekommst einen Schlüssel, der nur einmal angezeigt wird.
+3. **Installiere die Extension** auf dieser Website und trag die Adresse `https://monitoring.yaman-saddour.com` und den Schlüssel ein.
+4. **Richte eine tägliche Aufgabe ein**, die die Versionsnummern sendet.
 
-Die Übersicht gehört nicht zu dieser Extension. Du kannst [eine eigene bauen](#eine-eigene-übersicht-bauen) oder eine nutzen, die jemand für dich betreibt.
-Der Autor betreibt eine solche Übersicht für Agenturen. Die Registrierung ist nicht öffentlich, du kannst aber gern
-[nachfragen](https://yaman-saddour.com/kontakt).
+Die Übersicht vergleicht die Versionen jeden Tag mit den aktuellen. Sie zeigt, welche Updates fehlen und welche Versionen
+keine Sicherheitsupdates mehr bekommen, und schickt dir bei bekannten Sicherheitslücken eine E-Mail.
 
 ## Was gesendet wird
 
@@ -35,11 +40,19 @@ Wie bei jedem Aufruf im Internet sieht der empfangende Server die IP-Adresse dei
 
 Gesendet wird nur, wenn die Aufgabe läuft, und nur an die Adresse, die du eingetragen hast. Ohne Adresse wird nichts gesendet.
 
+### Wer die Daten bekommt
+
+Die Update-Übersicht betreibt Yaman Saddour, der Autor dieser Extension. Die gemeldeten Versionen werden dort gespeichert.
+Sehen können sie deine Agentur und der Betreiber, andere Agenturen nicht. Deine Websites und dein Konto kannst du dort jederzeit löschen.
+Datenschutzerklärung: [yaman-saddour.com/datenschutz](https://yaman-saddour.com/datenschutz).
+
+Möchtest du das nicht, kannst du die Meldungen stattdessen an [eine eigene Übersicht](#eine-eigene-übersicht-nutzen) schicken.
+
 ## Voraussetzungen
 
 - TYPO3 11.5, 12.4, 13.4 oder 14
 - PHP 7.4 oder neuer
-- die Adresse einer Übersicht und ein Schlüssel für die Website
+- ein Konto in der [Update-Übersicht](https://monitoring.yaman-saddour.com/registrieren) und ein Schlüssel für die Website
 - eine tägliche Aufgabe, entweder im TYPO3-Planer (Scheduler) oder als Cronjob
 
 ## Installation
@@ -65,13 +78,16 @@ weil der Kern die neuen Dateien sucht, bevor sie entpackt sind. Dann hilft einer
 
 ## Einrichtung
 
-Trag Adresse und Schlüssel im Backend unter Settings > Extension Configuration > update_report ein.
-Die Adresse muss mit `https://` beginnen, zum Beispiel `https://updates.example.com`.
+Öffne im Backend Settings > Extension Configuration > update_report und trag ein:
+
+- **Adresse:** `https://monitoring.yaman-saddour.com`
+- **Schlüssel:** den Schlüssel, den du beim Anlegen der Website in der Übersicht bekommen hast.
+  Hast du ihn nicht mehr, erzeugst du dort einen neuen („Neuer Schlüssel“). Der alte gilt dann nicht mehr.
 
 Du kannst beides auch als Umgebungsvariablen setzen. Sie haben Vorrang, und der Schlüssel steht dann nicht in der Konfigurationsdatei:
 
 ```bash
-UPDATE_REPORT_URL=https://updates.example.com
+UPDATE_REPORT_URL=https://monitoring.yaman-saddour.com
 UPDATE_REPORT_TOKEN=dein-schluessel
 ```
 
@@ -112,15 +128,16 @@ Wurde die Meldung angenommen, endet der Befehl mit dem Exit-Code 0, sonst mit 1 
 | Meldung | Was hilft |
 | --- | --- |
 | Address or key is missing | Trag beides ein, siehe [Einrichtung](#einrichtung) |
-| The address must start with https:// | Nimm die verschlüsselte Adresse, sonst könnte der Schlüssel unterwegs mitgelesen werden |
+| The address must start with https:// | Trag die Adresse genau so ein: `https://monitoring.yaman-saddour.com` |
 | Certificate verification is disabled in TYPO3 | Setz `$GLOBALS['TYPO3_CONF_VARS']['HTTP']['verify']` wieder auf `true` oder auf den Pfad einer Zertifikatsdatei |
 | The key was rejected | Der Schlüssel ist falsch oder wurde ersetzt. Trag den aktuellen ein |
 | The address could not be reached | Prüfe Adresse, DNS und Firewall |
-| Unexpected answer with status … | Die Übersicht hatte ein Problem, oder die Adresse ist falsch. Frag bei dem nach, der sie betreibt |
+| Unexpected answer with status … | Prüfe die Adresse und versuch es später noch einmal. Bleibt es dabei, siehe [Hilfe](#hilfe-und-sicherheit) |
 
-## Eine eigene Übersicht bauen
+## Eine eigene Übersicht nutzen
 
-Jede Webanwendung kann die Meldungen empfangen. Der Befehl schickt pro Lauf eine Anfrage und folgt keinen Weiterleitungen:
+Du musst die Update-Übersicht nicht verwenden. Jede Webanwendung kann die Meldungen empfangen, trag dann einfach ihre Adresse ein.
+Sie muss mit `https://` beginnen. Der Befehl schickt pro Lauf eine Anfrage und folgt keinen Weiterleitungen:
 
 ```http
 POST /api/v1/report HTTP/1.1

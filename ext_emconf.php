@@ -2,7 +2,7 @@
 
 $EM_CONF[$_EXTKEY] = [
     'title' => 'Update Report',
-    'description' => 'Reports the TYPO3, PHP and extension versions of a website to a central overview, for agencies that look after several TYPO3 websites',
+    'description' => 'Sends the TYPO3, PHP and extension versions of a website to an online overview where agencies see which of their TYPO3 websites need updates',
     'category' => 'misc',
     'state' => 'stable',
     'author' => 'Yaman Saddour',

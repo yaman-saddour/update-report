@@ -1,7 +1,7 @@
 {
     "name": "update-report/update-report",
     "type": "typo3-cms-extension",
-    "description": "Update Report - Reports the TYPO3, PHP and extension versions of a website to a central overview, for agencies that look after several TYPO3 websites",
+    "description": "Update Report - Sends the TYPO3, PHP and extension versions of a website to an online overview where agencies see which of their TYPO3 websites need updates",
     "keywords": ["typo3", "extension", "updates", "security", "monitoring"],
     "version": "1.0.1",
     "license": "GPL-2.0-or-later",

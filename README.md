@@ -2,23 +2,28 @@
 
 *[Deutsche Fassung](https://github.com/yaman-saddour/update-report/blob/main/README.de.md)*
 
-Update Report sends the version numbers of a TYPO3 website to a central overview: TYPO3 itself, PHP and all active extensions.
-If you install it on every website you look after, the overview can show you which of them need updates, without logging in to each one.
+Update Report shows you in one place which of your TYPO3 websites need updates.
+The extension sends the version numbers of a website to the [Update-Übersicht](https://monitoring.yaman-saddour.com), an online overview: TYPO3 itself, PHP and all active extensions.
+There you see all your websites side by side, without logging in to each one.
 
 **Who it is for:** agencies and freelancers who look after several TYPO3 websites.
 
-**Who it is not for:** anyone with a single website and no overview that receives the reports.
-The extension itself shows nothing in the backend, does not check whether updates are available and does not install any.
+**Who it is not for:** anyone who wants updates to be installed automatically or shown in the TYPO3 backend.
+The extension does neither, it only sends the version numbers. For a single website it is rarely worth the effort.
+
+**Where to register:** [monitoring.yaman-saddour.com/registrieren](https://monitoring.yaman-saddour.com/registrieren).
+Register there as an agency, add your websites and get a key for each one. The interface is in German.
 
 ## How it works
 
-1. You install the extension on each TYPO3 website and enter two things: the address of the overview and a key for this website.
-2. A daily task on the website sends the version numbers to this address.
-3. The overview receives them and can compare them with the current versions.
+1. **Register** your agency at [monitoring.yaman-saddour.com/registrieren](https://monitoring.yaman-saddour.com/registrieren) and confirm your e-mail address.
+   For signing in you also need an authenticator app on your phone.
+2. **Add a website** there ("System hinzufügen"). You get a key that is shown only once.
+3. **Install the extension** on this website and enter the address `https://monitoring.yaman-saddour.com` and the key.
+4. **Set up a daily task** that sends the version numbers.
 
-The overview is not part of this extension. You can [build your own](#building-your-own-overview) or use one that somebody runs for you.
-The author runs such an overview for agencies. Registration is not open to the public, but you are welcome to
-[ask](https://yaman-saddour.com/kontakt).
+The overview compares the versions with the current ones every day. It shows which updates are missing and which versions
+no longer get security updates, and sends you an e-mail about known security vulnerabilities.
 
 ## What is sent
 
@@ -35,11 +40,19 @@ As with every web request, the receiving server sees the IP address of your serv
 
 Data is only sent when the task runs, and only to the address you entered. Without an address nothing is sent.
 
+### Who receives the data
+
+The Update-Übersicht is run by Yaman Saddour, the author of this extension. The reported versions are stored there.
+Your agency and the operator can see them, other agencies cannot. You can delete your websites and your account there at any time.
+Privacy policy (in German): [yaman-saddour.com/datenschutz](https://yaman-saddour.com/datenschutz).
+
+If you do not want that, you can send the reports to [an overview of your own](#using-your-own-overview) instead.
+
 ## Requirements
 
 - TYPO3 11.5, 12.4, 13.4 or 14
 - PHP 7.4 or newer
-- the address of an overview and a key for the website
+- an account in the [Update-Übersicht](https://monitoring.yaman-saddour.com/registrieren) and a key for the website
 - a daily task, either in the TYPO3 scheduler or as a cron job
 
 ## Installation
@@ -65,13 +78,16 @@ because the core looks for the new files before they are unpacked. In that case 
 
 ## Setup
 
-Enter the address and the key in the backend under Settings > Extension Configuration > update_report.
-The address must start with `https://`, for example `https://updates.example.com`.
+Open Settings > Extension Configuration > update_report in the backend and enter:
+
+- **Address:** `https://monitoring.yaman-saddour.com`
+- **Key:** the key you got when you added the website in the overview.
+  If you no longer have it, create a new one there ("Neuer Schlüssel"). The old one then stops working.
 
 Alternatively, set both as environment variables. They take precedence and keep the key out of the configuration file:
 
 ```bash
-UPDATE_REPORT_URL=https://updates.example.com
+UPDATE_REPORT_URL=https://monitoring.yaman-saddour.com
 UPDATE_REPORT_TOKEN=your-key
 ```
 
@@ -112,15 +128,16 @@ If the report was accepted, the command ends with exit code 0, otherwise with 1 
 | Message | What to do |
 | --- | --- |
 | Address or key is missing | Enter both, see [Setup](#setup) |
-| The address must start with https:// | Use the encrypted address, otherwise the key could be read on the way |
+| The address must start with https:// | Enter the address exactly like this: `https://monitoring.yaman-saddour.com` |
 | Certificate verification is disabled in TYPO3 | Set `$GLOBALS['TYPO3_CONF_VARS']['HTTP']['verify']` back to `true` or to the path of a certificate file |
 | The key was rejected | The key is wrong or was replaced. Enter the current one |
 | The address could not be reached | Check the address, DNS and firewall |
-| Unexpected answer with status … | The overview had a problem or the address is wrong. Ask whoever runs it |
+| Unexpected answer with status … | Check the address and try again later. If it stays that way, see [Help](#help-and-security) |
 
-## Building your own overview
+## Using your own overview
 
-Any web application can receive the reports. The command sends one request per run and does not follow redirects:
+You do not have to use the Update-Übersicht. Any web application can receive the reports, just enter its address instead.
+It must start with `https://`. The command sends one request per run and does not follow redirects:
 
 ```http
 POST /api/v1/report HTTP/1.1
