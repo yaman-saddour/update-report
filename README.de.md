@@ -6,6 +6,9 @@ Update Report zeigt dir an einer Stelle, welche deiner TYPO3-Websites Updates br
 Die Extension meldet die Versionsnummern einer Website an die [Update-Übersicht](https://monitoring.yaman-saddour.com) im Internet: von TYPO3 selbst, von PHP und von allen aktiven Extensions.
 Dort siehst du alle deine Websites nebeneinander und musst dich nicht in jede einzeln einloggen.
 
+- **Zum System:** [monitoring.yaman-saddour.com](https://monitoring.yaman-saddour.com)
+- **Ausführliche Anleitung mit Bildern:** [yaman-saddour.com/typo3-monitoring](https://yaman-saddour.com/typo3-monitoring)
+
 **Für wen sie ist:** für Agenturen und Freelancer, die mehrere TYPO3-Websites betreuen.
 
 **Für wen sie nicht ist:** für alle, die Updates automatisch installieren oder im TYPO3-Backend anzeigen lassen wollen.

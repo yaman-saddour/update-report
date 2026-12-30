@@ -6,6 +6,9 @@ Update Report shows you in one place which of your TYPO3 websites need updates.
 The extension sends the version numbers of a website to the [Update-Übersicht](https://monitoring.yaman-saddour.com), an online overview: TYPO3 itself, PHP and all active extensions.
 There you see all your websites side by side, without logging in to each one.
 
+- **To the system:** [monitoring.yaman-saddour.com](https://monitoring.yaman-saddour.com)
+- **Detailed guide with pictures (in German):** [yaman-saddour.com/typo3-monitoring](https://yaman-saddour.com/typo3-monitoring)
+
 **Who it is for:** agencies and freelancers who look after several TYPO3 websites.
 
 **Who it is not for:** anyone who wants updates to be installed automatically or shown in the TYPO3 backend.
