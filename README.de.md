@@ -63,7 +63,7 @@ Möchtest du das nicht, kannst du die Meldungen stattdessen an [eine eigene Übe
 Mit Composer:
 
 ```bash
-composer require update-report/update-report
+composer require yaman-saddour/update-report
 ```
 
 Ohne Composer installierst du `update_report` im Backend-Modul für Extensions aus dem TYPO3 Extension Repository.

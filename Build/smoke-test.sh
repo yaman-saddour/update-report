@@ -24,7 +24,7 @@ composer config allow-plugins.typo3/cms-composer-installers true
 # TYPO3 versions without public support have known advisories. That must not stop this test installation.
 composer config audit.block-insecure false
 composer require --quiet --no-progress --no-audit "typo3/cms-core:^$typo3" "typo3/cms-backend:^$typo3" "typo3/cms-frontend:^$typo3" \
-    "typo3/cms-extbase:^$typo3" "typo3/cms-fluid:^$typo3" "typo3/cms-install:^$typo3" "typo3/cms-extensionmanager:^$typo3" "update-report/update-report:*"
+    "typo3/cms-extbase:^$typo3" "typo3/cms-fluid:^$typo3" "typo3/cms-install:^$typo3" "typo3/cms-extensionmanager:^$typo3" "yaman-saddour/update-report:*"
 
 run() { "$php" vendor/bin/typo3 "$@"; }
 if [[ $typo3 == 11.* ]]; then # No setup command in this version yet

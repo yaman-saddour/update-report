@@ -63,7 +63,7 @@ If you do not want that, you can send the reports to [an overview of your own](#
 With Composer:
 
 ```bash
-composer require update-report/update-report
+composer require yaman-saddour/update-report
 ```
 
 Without Composer, install `update_report` from the TYPO3 Extension Repository in the backend module for extensions.
