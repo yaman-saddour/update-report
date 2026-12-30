@@ -3,11 +3,27 @@
     "type": "typo3-cms-extension",
     "description": "Update Report - Reports installed TYPO3, PHP and extension versions to an update overview of your choice",
     "keywords": ["typo3", "extension", "updates", "security", "monitoring"],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "license": "GPL-2.0-or-later",
+    "homepage": "https://github.com/yaman-saddour/update-report",
+    "authors": [
+        {
+            "name": "Yaman Saddour",
+            "homepage": "https://yaman-saddour.com",
+            "role": "Developer"
+        }
+    ],
+    "support": {
+        "docs": "https://github.com/yaman-saddour/update-report#readme",
+        "issues": "https://github.com/yaman-saddour/update-report/issues",
+        "source": "https://github.com/yaman-saddour/update-report"
+    },
     "require": {
         "php": ">=7.4",
         "typo3/cms-core": "^11.5 || ^12.4 || ^13.4 || ^14.0"
+    },
+    "suggest": {
+        "typo3/cms-scheduler": "Send the report every day without a cron job of its own"
     },
     "autoload": {
         "psr-4": { "UpdateReport\\UpdateReport\\": "Classes/" }

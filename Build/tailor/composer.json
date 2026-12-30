@@ -1,0 +1,12 @@
+{
+    "description": "Pinned tool for the upload to the TYPO3 Extension Repository",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "typo3/tailor": "2.1.0"
+    },
+    "config": {
+        "platform": {
+            "php": "8.4.0"
+        }
+    }
+}

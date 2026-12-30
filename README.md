@@ -3,6 +3,12 @@
 TYPO3 extension that reports the installed TYPO3, PHP and extension versions to an update overview of your choice.
 It adds one console command and changes nothing in the frontend or backend.
 
+It is meant for agencies and administrators who look after several TYPO3 systems and want to see in one place which of them need updates.
+
+**The extension only sends. It does not show or rate updates itself**, and no public service comes with it.
+You need an overview that receives the reports: either your agency or service provider gives you its address and a key,
+or you run a receiver of your own, see [Receiving reports](#receiving-reports). Without an address nothing is ever sent.
+
 Requires TYPO3 11.5, 12.4, 13.4 or 14 and PHP 7.4 or newer. Works with and without Composer.
 
 ## What is sent
@@ -25,15 +31,16 @@ vendor/bin/typo3 updatereport:send --dry-run
 
 ## Installation
 
-With Composer, once the extension is available in a repository of your project:
+With Composer:
 
 ```bash
 composer require update-report/update-report
 ```
 
-Without Composer, upload the ZIP file in the backend module for extensions and activate it.
+Without Composer, install `update_report` from the TYPO3 Extension Repository in the backend module for extensions,
+or upload the ZIP file there and activate the extension.
 
-TYPO3 14.3.14 may answer the upload with "Extension update_report is not available". This affects any extension,
+TYPO3 14.3.14 may answer the upload of a ZIP file with "Extension update_report is not available". This affects any extension,
 because the core looks for the new files before they are unpacked. In that case use one of these ways:
 
 - Disable `automaticInstallation` in Settings > Extension Configuration > extensionmanager, upload the ZIP file again and activate the extension in the list.
@@ -80,6 +87,36 @@ The command ends with exit code 0 when the report was accepted, otherwise with 1
 | Certificate verification is disabled in TYPO3 | Set `$GLOBALS['TYPO3_CONF_VARS']['HTTP']['verify']` back to `true` or to the path of a certificate file |
 | The key was rejected | The key is wrong or was replaced |
 | The address could not be reached | Check the address, DNS and firewall |
+
+## Receiving reports
+
+Any web application can receive the reports. The command sends one request per run and does not follow redirects:
+
+```http
+POST /api/v1/report HTTP/1.1
+Host: updates.example.com
+Authorization: Bearer your-key
+Content-Type: application/json
+
+{
+    "typo3": "14.3.14",
+    "php": "8.4.12",
+    "composer": true,
+    "packages": [
+        {"key": "core", "name": "typo3/cms-core", "version": "14.3.14", "system": true, "public": true},
+        {"key": "my_sitepackage", "name": "my/sitepackage", "version": "1.0.0", "system": false, "public": false}
+    ]
+}
+```
+
+`name` and `public` are `null` if they are unknown. Answer with status 200 to accept the report and with 401 if the key is wrong.
+Any other status counts as a failure. The key identifies the system, so use a separate, random key for each one.
+
+## Help and security
+
+Questions and bugs: [GitHub issues](https://github.com/yaman-saddour/update-report/issues).
+Please do not report security problems there, but directly to the author: [yaman-saddour.com/kontakt](https://yaman-saddour.com/kontakt).
+Never post your key.
 
 ## License
 

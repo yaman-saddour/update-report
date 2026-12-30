@@ -20,11 +20,17 @@ jobs:
       - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
         with:
           php-version: "8.4"
+          extensions: zip
           tools: composer:v2
           coverage: none
       - run: composer validate --strict --no-check-version
       - run: shellcheck Build/*.sh
       - run: Build/zip.sh
+      - name: Check the package with the upload tool, without uploading
+        run: Build/ter.sh create-artefact
+      - name: Check that the tag matches the version
+        if: github.ref_type == 'tag'
+        run: test -f "dist/update_report_$GITHUB_REF_NAME.zip"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           path: dist/*.zip
@@ -63,3 +69,47 @@ jobs:
       - run: Build/zip.sh
       - name: Install and send a test report
         run: Build/smoke-test.sh "${{ matrix.typo3 }}"
+
+  ter:
+    # Runs for a version tag that is pushed or chosen for a manual start, and only after all tests have passed.
+    name: Publish to the TYPO3 Extension Repository
+    needs: [build, typo3]
+    if: github.ref_type == 'tag' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.repository == 'yaman-saddour/update-report'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    concurrency:
+      group: ter
+      cancel-in-progress: false
+    steps:
+      - name: Check whether the token is set up
+        id: token
+        env:
+          TYPO3_API_TOKEN: ${{ secrets.TYPO3_API_TOKEN }}
+        run: |
+          if [[ -n $TYPO3_API_TOKEN ]]; then
+            echo 'set=true' >> "$GITHUB_OUTPUT"
+          else
+            echo '::notice::Not published: the secret TYPO3_API_TOKEN is missing.'
+          fi
+      - if: steps.token.outputs.set == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - if: steps.token.outputs.set == 'true'
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: "8.4"
+          extensions: zip
+          tools: composer:v2
+          coverage: none
+      - if: steps.token.outputs.set == 'true'
+        run: |
+          Build/zip.sh
+          Build/ter.sh create-artefact
+      - name: Upload
+        if: steps.token.outputs.set == 'true'
+        env:
+          TYPO3_API_TOKEN: ${{ secrets.TYPO3_API_TOKEN }}
+        run: |
+          [[ -f dist/update_report_$GITHUB_REF_NAME.zip ]]
+          Build/ter.sh ter:publish --comment="Version $GITHUB_REF_NAME"
